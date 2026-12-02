@@ -204,8 +204,17 @@ await CheckInfluencesAsync();
 
 var projects = page.GetByTestId("project-grid");
 await Expect(projects.GetByRole(AriaRole.Button)).ToHaveCountAsync(0);
-await Expect(projects.GetByRole(AriaRole.Link)).ToHaveCountAsync(3);
-await Expect(projects.Locator(".project-reference")).ToHaveTextAsync(["ccf", "distill", "portfolio"]);
+await Expect(projects.GetByRole(AriaRole.Link)).ToHaveCountAsync(5);
+await Expect(projects.Locator(".project-reference")).ToHaveTextAsync(["ccf", "distill", "portfolio", "dev-barracks", "stuntdouble"]);
+foreach (var (id, level, label) in new[]
+    { ("ccf", 2, "Layered"), ("distill", 3, "Interconnected"), ("portfolio", 1, "Focused"),
+      ("dev-barracks", 5, "Extensive"), ("stuntdouble", 3, "Interconnected") })
+{
+    var readout = projects.Locator($"#project-complexity-{id}");
+    await Expect(readout.Locator("strong")).ToHaveTextAsync($"{level} / 5 · {label}");
+    var card = projects.Locator($"[aria-describedby='project-complexity-{id}']");
+    await Expect(card.Locator(".preview-branch")).ToHaveCountAsync(level - 1);
+}
 await CheckProjectCardAlignmentAsync();
 var project = projects.GetByRole(AriaRole.Link, new() { Name = "Read CCF case study", Exact = true });
 await project.FocusAsync();

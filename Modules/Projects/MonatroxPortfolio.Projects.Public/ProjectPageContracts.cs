@@ -10,7 +10,7 @@ public sealed record ProjectHeroDto(string Eyebrow, string Title, string Subtitl
 public sealed record ProjectFactDto(string Title, string Markdown);
 public sealed record ProjectSectionDto(string Id, string Title, string IntroMarkdown, ProjectBlockDto[] Blocks);
 public sealed record ProjectImportDto(string Id, string Name, string Description, string ThumbnailSrc,
-    string? Link, int SortOrder, ProjectDocumentDto? Page = null);
+    string? Link, int SortOrder, ProjectDocumentDto? Page = null, int? Complexity = null);
 
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "type")]
 [JsonDerivedType(typeof(MarkdownBlockDto), "markdown")]
@@ -25,12 +25,15 @@ public sealed record ProjectImportDto(string Id, string Name, string Description
 [JsonDerivedType(typeof(TabsBlockDto), "tabs")]
 [JsonDerivedType(typeof(DetailsBlockDto), "details")]
 [JsonDerivedType(typeof(CalculatorBlockDto), "calculator")]
+[JsonDerivedType(typeof(ImageBlockDto), "image")]
+[JsonDerivedType(typeof(NetworkBlockDto), "network")]
+[JsonDerivedType(typeof(ScenarioTurnBlockDto), "scenario-turn")]
 public abstract record ProjectBlockDto;
 public sealed record MarkdownBlockDto(string Markdown) : ProjectBlockDto;
 public sealed record ProjectCardDto(string Title, string Markdown, string? Eyebrow = null, string? FooterMarkdown = null);
 public sealed record CardsBlockDto(ProjectCardDto[] Cards, int Columns = 2) : ProjectBlockDto;
 public sealed record ColumnsBlockDto(ProjectBlockDto[] Blocks, int Columns = 2) : ProjectBlockDto;
-public sealed record PanelBlockDto(ProjectBlockDto[] Blocks, string? Title = null, string Tone = "surface") : ProjectBlockDto;
+public sealed record PanelBlockDto(ProjectBlockDto[] Blocks, string? Title = null, string Tone = "surface", string? Anchor = null) : ProjectBlockDto;
 public sealed record TableBlockDto(string Caption, string[] Headers, string[][] Rows) : ProjectBlockDto;
 public sealed record CodeBlockDto(string Title, string Language, string Code, string? CaptionMarkdown = null) : ProjectBlockDto;
 public sealed record CalloutBlockDto(string Markdown, string Tone = "note", string? Title = null) : ProjectBlockDto;
@@ -43,3 +46,8 @@ public sealed record TabsBlockDto(ProjectTabDto[] Tabs, string? CaptionMarkdown 
 public sealed record DetailsBlockDto(string Summary, ProjectBlockDto[] Blocks) : ProjectBlockDto;
 public sealed record CalculatorBlockDto(string AssumptionsMarkdown, int Instances = 40, int Rate = 25,
     int WindowSeconds = 60, decimal ErrorRate = 0.001m) : ProjectBlockDto;
+public sealed record ImageBlockDto(string Src, string Alt, int Width, int Height, string? CaptionMarkdown = null) : ProjectBlockDto;
+public sealed record ProjectParticipantDto(string Role, string Reads, string Returns, string Outcome);
+public sealed record NetworkBlockDto(string Title, string SharedTitle, string SharedDetail, ProjectParticipantDto[] Participants,
+    string SoloOutcome, string Caption) : ProjectBlockDto;
+public sealed record ScenarioTurnBlockDto : ProjectBlockDto;

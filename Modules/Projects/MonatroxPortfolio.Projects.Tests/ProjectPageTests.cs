@@ -35,10 +35,12 @@ public sealed class ProjectPageTests
     }
 
     [Theory]
-    [InlineData("ccf")]
-    [InlineData("distill")]
-    [InlineData("portfolio")]
-    public async Task Documents_roundtrip_repeat_safely_without_bloating_or_breaking_summary_contract(string id)
+    [InlineData("ccf", 5)]
+    [InlineData("distill", 5)]
+    [InlineData("portfolio", 5)]
+    [InlineData("dev-barracks", 3)]
+    [InlineData("stuntdouble", 3)]
+    public async Task Documents_roundtrip_repeat_safely_without_bloating_or_breaking_summary_contract(string id, int sections)
     {
         using var temp = new TemporaryDirectory();
         await using var services = new ServiceCollection().AddProjects(temp.ConnectionString).BuildServiceProvider();
@@ -53,7 +55,7 @@ public sealed class ProjectPageTests
         var page = (await queries.GetPageAsync(id)).Value!;
         Assert.Equal(id, page.ProjectId);
         Assert.Equal(JsonSerializer.Serialize(item.Page, ContentJson.Options), JsonSerializer.Serialize(page.Document, ContentJson.Options));
-        Assert.Equal(5, page.Document.Sections.Length);
+        Assert.Equal(sections, page.Document.Sections.Length);
         Assert.DoesNotContain("schemaVersion", JsonSerializer.Serialize(await queries.ListAsync(), ContentJson.Options));
         Assert.True((await importer.ImportAsync(Json(item with { Name = "Updated", Page = null }))).IsSuccess);
         Assert.Equal("Updated", (await queries.GetAsync(id)).Value!.Name);
@@ -81,6 +83,10 @@ public sealed class ProjectPageTests
     [InlineData("calculator")]
     [InlineData("columns")]
     [InlineData("nesting")]
+    [InlineData("panel-anchor")]
+    [InlineData("external-image")]
+    [InlineData("image-traversal")]
+    [InlineData("empty-network")]
     public void Invalid_document_shapes_are_rejected(string scenario)
     {
         using var services = new ServiceCollection().AddProjects("Data Source=:memory:").BuildServiceProvider();
@@ -95,6 +101,10 @@ public sealed class ProjectPageTests
             case "calculator": block = new CalculatorBlockDto("Model, not benchmark", WindowSeconds: 0); break;
             case "columns": block = new ColumnsBlockDto([block], 4); break;
             case "nesting": for (var i = 0; i < 9; i++) block = new PanelBlockDto([block]); break;
+            case "panel-anchor": block = new PanelBlockDto([block], Anchor: page.Sections[0].Id); break;
+            case "external-image": block = new ImageBlockDto("//example.com/screenshot.webp", "Screenshot", 1600, 1100); break;
+            case "image-traversal": block = new ImageBlockDto("/Content/Images/Projects/../other.webp", "Screenshot", 1600, 1100); break;
+            case "empty-network": block = new NetworkBlockDto("Participants", "Shared work", "Ticket", [], "Solo", "Outcome"); break;
         }
         if (scenario is not ("version" or "duplicate-anchor")) page = page with { Introduction = [block] };
         Assert.False(services.GetRequiredService<IContentImporter>().Validate(Json(item with { Page = page })).IsSuccess);

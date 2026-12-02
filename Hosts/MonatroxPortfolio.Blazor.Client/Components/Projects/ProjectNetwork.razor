@@ -1,0 +1,64 @@
+<figure class="network-diagram" data-network-none="@(ActiveCount == 0 ? "" : null)"
+        style="@($"--network-columns:{Block.Participants.Length}")">
+    <figcaption>@Block.Title</figcaption>
+    @if (RendererInfo.IsInteractive)
+    {
+        <p class="network-instruction">Turn participants on or off to see what the same piece of work can give back to the developer.</p>
+    }
+    <div class="network-hub network-hub-source">
+        <strong>@Block.SharedTitle</strong>
+        <span>@Block.SharedDetail</span>
+    </div>
+    <div class="network-branches" role="group" aria-label="Ways people can respond to the work">
+        @for (var index = 0; index < Block.Participants.Length; index++)
+        {
+            var slot = index;
+            var participant = Block.Participants[slot];
+            var included = !_excluded.Contains(slot);
+            <div class="network-branch" data-network-off="@(!included ? "" : null)">
+                <i class="network-arrow in" aria-hidden="true"></i><i class="network-arrow out" aria-hidden="true"></i>
+                <button type="button" class="network-card" disabled="@(!RendererInfo.IsInteractive)"
+                        aria-pressed="@(included ? "true" : "false")" @onclick="() => Toggle(slot)">
+                    <strong>@participant.Role</strong>
+                    <span>@participant.Reads</span>
+                    <span class="network-return">@participant.Returns</span>
+                </button>
+            </div>
+        }
+    </div>
+    <div class="network-hub network-hub-return">
+        <div role="status">
+            @if (ActiveCount == 0)
+            {
+                <strong>Solo practice</strong>
+                <span class="network-outcome">@Block.SoloOutcome</span>
+            }
+            else
+            {
+                <strong>@ActiveCount @(ActiveCount == 1 ? "way" : "ways") back to the same developer</strong>
+                <ul class="network-benefits" aria-label="Possible outcomes for the developer">
+                    @for (var index = 0; index < Block.Participants.Length; index++)
+                    {
+                        @if (!_excluded.Contains(index))
+                        {
+                            <li>@Block.Participants[index].Outcome</li>
+                        }
+                    }
+                </ul>
+            }
+        </div>
+    </div>
+    <p class="network-foot">@Block.Caption</p>
+</figure>
+
+@code {
+    [Parameter, EditorRequired] public NetworkBlockDto Block { get; set; } = null!;
+
+    private readonly HashSet<int> _excluded = [];
+    private int ActiveCount => Block.Participants.Length - _excluded.Count;
+
+    private void Toggle(int slot)
+    {
+        if (!_excluded.Add(slot)) _excluded.Remove(slot);
+    }
+}

@@ -1,0 +1,827 @@
+{
+  "id": "dev-barracks",
+  "name": "Dev Barracks",
+  "description": "Practice the whole job behind a software change, from the first client question to the build that shipped.",
+  "thumbnailSrc": "Content/Images/Projects/DevBarracks/dashboard.webp",
+  "link": "/projects/dev-barracks",
+  "sortOrder": 3,
+  "complexity": 5,
+  "page": {
+    "schemaVersion": 1,
+    "hero": {
+      "eyebrow": "Developer workflow prototype",
+      "title": "Dev Barracks",
+      "subtitle": "Follow a change from the first question to the commit that shipped.",
+      "introMarkdown": "Dev Barracks gives you an existing application to work on, a client request to figure out, and a place to see your fix through review. You can practice the whole job on your own. If you share the work, someone else can pick up the exact ticket, pull request, or build and help you from there.",
+      "tags": [
+        ".NET and Aspire",
+        "Blazor WebAssembly",
+        "PostgreSQL",
+        "Git and Podman"
+      ],
+      "visual": [
+        {
+          "type": "image",
+          "src": "/Content/Images/Projects/DevBarracks/workspace.webp",
+          "alt": "The Switchyard Workshop with the edited crate-selection code on the left and the running Juniper Noodles stop card on the right.",
+          "width": 1600,
+          "height": 1100,
+          "captionMarkdown": "The Juniper Noodles stop in the Workshop and the change under review."
+        },
+        {
+          "type": "image",
+          "src": "/Content/Images/Projects/DevBarracks/juniper-diff.webp",
+          "alt": "The Switchyard pull request comparison showing the filter narrowed to the requested crate ID.",
+          "width": 1200,
+          "height": 826
+        }
+      ]
+    },
+    "overview": [
+      {
+        "title": "A developer can start alone",
+        "markdown": "The scenario supplies the application, the work, and a way to check the result."
+      },
+      {
+        "title": "A reviewer can follow the decisions",
+        "markdown": "The ticket, review revision, and merged build stay linked."
+      },
+      {
+        "title": "The next turn is the test",
+        "markdown": "A new situation should be worth coming back to, and an observer should be able to help."
+      }
+    ],
+    "introduction": [
+      {
+        "type": "panel",
+        "title": "In this case study",
+        "tone": "plain",
+        "blocks": [
+          {
+            "type": "markdown",
+            "markdown": "- [Developer value](#developers)\n- [Inside the system](#implementation)\n- [What’s next](#next)"
+          }
+        ],
+        "anchor": "dev-barracks-contents"
+      }
+    ],
+    "sections": [
+      {
+        "id": "developers",
+        "title": "What the developer gets back",
+        "introMarkdown": "",
+        "blocks": [
+          {
+            "type": "markdown",
+            "markdown": "Suppose your first request comes from the dispatcher at Switchyard. Juniper Noodles sent one dirty crate back, but the receipt says two. Ask which crate actually made it onto the cart, replay the stop in the Workshop, and check what the app records. Make the fix and leave enough context for a reviewer to check it. You can practice that whole sequence from the first question to delivery. You can start with a private playthrough, which is your own attempt at a scenario."
+          },
+          {
+            "type": "markdown",
+            "markdown": "Say your build passes. It still might be hard to tell whether you asked the right questions or made the change easy for the next person to maintain. If you share the attempt, someone can read the original problem, look at the revision you submitted, and give you feedback while the decisions are still fresh. Developers come first because the work they choose to do is what gives everyone else a reason to take part."
+          },
+          {
+            "type": "image",
+            "src": "/Content/Images/Projects/DevBarracks/dashboard.webp",
+            "alt": "Switchyard Dish Service dashboard showing the private playthrough on main, a Continue workspace button, and a notification about the night routes.",
+            "width": 1600,
+            "height": 1100,
+            "captionMarkdown": "**A fresh Switchyard playthrough.** Dave starts with the route board code on his own main branch. The dashboard fills in with tickets, reviews, and build results as he works."
+          },
+          {
+            "type": "markdown",
+            "markdown": "Follow this change through the [client request](#collab), [Workshop preview](#workshop), [revision review](#git), and [main build](#run)."
+          },
+          {
+            "type": "cards",
+            "columns": 3,
+            "cards": [
+              {
+                "title": "A manager can pick the next thing to practice",
+                "markdown": "Your fix works, but the ticket shows you had to reopen the same question twice. A manager can help you work out which question would have settled it earlier and give you another assignment where you can try that approach."
+              },
+              {
+                "title": "An educator can assess the submitted work",
+                "markdown": "An instructor can take the pull request you turned in, see what changed and why, and point to the exact line or decision they’re grading. You can read the feedback next to your revision. The instructor can use the result in their own grade records."
+              },
+              {
+                "title": "A recruiter could ask about a real change",
+                "markdown": "If you opt in to a future hiring workflow, a recruiter could find a change that’s relevant to a role and ask how you handled it. You’d have something you can explain in detail, and the recruiter would know which part of your work to ask about."
+              }
+            ]
+          },
+          {
+            "type": "markdown",
+            "markdown": "Now say someone who’s good at reviewing this kind of work joins. They can point out a decision that’s hard to spot in a build result, and you can try their suggestion on your next attempt. That makes your existing account more useful even though the scenario and its tools stayed the same. The same can happen when an educator brings feedback into a course or a recruiter comes looking for a skill you’ve demonstrated. A growing body of shared work gives those people a reason to spend time here, and a useful response gives the next developer a reason to share. That’s the network effect. It can happen even when developers do the exercise alone."
+          },
+          {
+            "type": "network",
+            "title": "What comes back when a developer shares work",
+            "sharedTitle": "One developer shares their work",
+            "sharedDetail": "A request, a pull request, and a build result",
+            "participants": [
+              {
+                "role": "Manager",
+                "reads": "Sees where the developer needed help.",
+                "returns": "Coaching and a follow-up assignment",
+                "outcome": "Coaching"
+              },
+              {
+                "role": "Educator",
+                "reads": "Reviews the submitted revision.",
+                "returns": "Course feedback tied to the code",
+                "outcome": "Course feedback"
+              },
+              {
+                "role": "Recruiter",
+                "reads": "Finds relevant work shared with consent.",
+                "returns": "A hiring conversation, with opt-in",
+                "outcome": "Hiring conversation"
+              }
+            ],
+            "soloOutcome": "The developer can still do the exercise and see their build result on their own.",
+            "caption": "As more developers share work people can use, managers, educators, and recruiters have more reason to come back and respond."
+          }
+        ]
+      },
+      {
+        "id": "implementation",
+        "title": "How a change travels through the system",
+        "introMarkdown": "Say a developer asks a question, submits a change, and closes the browser. When they come back, the system has to show which request they answered, which revision was reviewed, and what happened to the merge. Follow those records and most of the architecture makes sense.",
+        "blocks": [
+          {
+            "type": "steps",
+            "tone": "dark",
+            "steps": [
+              {
+                "title": "Request",
+                "markdown": "A client message keeps its link to the ticket."
+              },
+              {
+                "title": "Snapshot",
+                "markdown": "Workspace captures the saved source for this operation."
+              },
+              {
+                "title": "Review",
+                "markdown": "Git and the PR record tie approval to a particular revision."
+              },
+              {
+                "title": "Build",
+                "markdown": "The build and feedback both identify the source they used."
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "title": "Follow the Juniper Noodles fix",
+            "tone": "surface",
+            "blocks": [
+              {
+                "type": "tabs",
+                "tabs": [
+                  {
+                    "title": "Client request",
+                    "blocks": [
+                      {
+                        "type": "image",
+                        "src": "/Content/Images/Projects/DevBarracks/client.webp",
+                        "alt": "The Switchyard client channel showing Mira Ortez’s original Juniper Noodles request, the linked ticket, and her reply naming the crates and the retry behavior.",
+                        "width": 1600,
+                        "height": 1100,
+                        "captionMarkdown": "**The client pins down the Juniper request.** Mira confirms that J014 came back, J015 stayed at the stall, and the clean bowls and utensils were delivered. If the crew taps Confirm again, the app should return the same receipt. The reply stays in the thread linked to the ticket."
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Workshop",
+                    "blocks": [
+                      {
+                        "type": "image",
+                        "src": "/Content/Images/Projects/DevBarracks/workspace.webp",
+                        "alt": "The Switchyard Workshop with the edited crate-selection code on the left and the running Juniper Noodles stop card on the right.",
+                        "width": 1600,
+                        "height": 1100,
+                        "captionMarkdown": "**The Juniper fix running in the Workshop.** The stop shows J014 for pickup and both clean deliveries. In Workshop Debug, Dave checks that J015 is still at Juniper and that confirming the same visit twice returns the same receipt."
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Review",
+                    "blocks": [
+                      {
+                        "type": "image",
+                        "src": "/Content/Images/Projects/DevBarracks/review.webp",
+                        "alt": "The Switchyard pull request Collect only the requested Juniper return, with Len Park’s approval, the retained revision, and the Complete pull request and merge button.",
+                        "width": 1600,
+                        "height": 1100,
+                        "captionMarkdown": "**Approval of the Juniper revision.** Len Park, the simulated reviewer, approves revision 1 at 2bfe38ff. Dave selects Complete to merge the change."
+                      }
+                    ]
+                  },
+                  {
+                    "title": "Main build",
+                    "blocks": [
+                      {
+                        "type": "image",
+                        "src": "/Content/Images/Projects/DevBarracks/build.webp",
+                        "alt": "Automated main builds listing two passed Switchyard builds, with the Juniper merge commit selected and a passing execution attempt.",
+                        "width": 1600,
+                        "height": 1100,
+                        "captionMarkdown": "**The Juniper build after Complete.** The build and tests pass on merge commit 57924e9cc89b. The result stays in build history alongside the earlier Quay Skewers build."
+                      }
+                    ]
+                  }
+                ],
+                "captionMarkdown": "Captured in a local Switchyard rehearsal with fictional accounts."
+              }
+            ],
+            "anchor": "switchyard-walkthrough"
+          },
+          {
+            "type": "panel",
+            "title": "Inside the system",
+            "tone": "accent",
+            "blocks": [
+              {
+                "type": "markdown",
+                "markdown": "- [One application that teams can work on separately](#arch)\n- [One developer account is enough to start](#entry)\n- [The published starting point and the developer’s copy](#scenarios)\n- [Keep the saved work and make runs reproducible](#workshop)\n- [Separate the code under review from the merge](#git)\n- [Two kinds of execution and two kinds of feedback](#run)\n- [Compare how two versions behave with StuntDouble](#stunt)\n- [Put the request next to the work it caused](#collab)\n- [Finish the job even if the tab is closed](#runtime)\n- [Check what the work adds up to](#epics)\n- [Save enough to explain what happened](#evidence)\n- [Give the reviewer the work they need](#observer)\n- [Find out where the wait is with Distill](#distill)\n- [Keep an operator’s tools out of the developer session](#ops)\n- [Make it clear who needs to be in the room](#process)"
+              }
+            ],
+            "anchor": "technical-index"
+          },
+          {
+            "type": "panel",
+            "title": "One application that teams can work on separately",
+            "tone": "plain",
+            "blocks": [
+              {
+                "type": "markdown",
+                "markdown": "Take a change to the wording on a scorecard. Reporting can change its own rule or presentation and test that change against the published revision contract. If Reporting needs a new kind of review evidence, Source Control and Reporting have to agree on what it means, who may see it, and how old results behave. The practical test for loose coupling is how often a change like the first one can stay with its owner. The release still goes through shared application composition and integrated verification."
+              },
+              {
+                "type": "markdown",
+                "markdown": "Dev Barracks runs as a .NET modular monolith. ASP.NET Core composes the server providers and EF Core persistence. Public and Developer are Blazor WebAssembly frontends. A migrator applies the owned schema changes, and the execution worker owns the sandbox lifecycle. Vision Center is a separate operator host. Aspire starts the stack. ScriptedDemo prepares disposable rehearsal workflows and the Responses emulator lets those workflows exercise the normal model transport offline."
+              },
+              {
+                "type": "markdown",
+                "markdown": "There are four projects in a typical module. Other modules consume its `Public` contracts. `Application` owns its rules, `Infrastructure` owns storage, migrations, and provider adapters, and `UI` owns components and browser calls. Each module owns its PostgreSQL schema and migration history. MSBuild rejects forbidden project references. The publish audit checks browser bundles for backend artifacts. Review checks another part of the rule when a query is involved, because a project reference check cannot tell whose table a query reads."
+              },
+              {
+                "type": "table",
+                "caption": "Who owns each part of the system",
+                "headers": [
+                  "Team",
+                  "Modules and responsibilities"
+                ],
+                "rows": [
+                  [
+                    "Platform",
+                    "Host composition, Aspire, shared UI, test infrastructure and build rules."
+                  ],
+                  [
+                    "Access and Billing",
+                    "Accounts, Organizations and Subscriptions. Identity, sessions, membership and entitlements."
+                  ],
+                  [
+                    "Scenarios",
+                    "Scenarios and Playthroughs. Published definitions, attempts, grants and progression."
+                  ],
+                  [
+                    "Developer Tools",
+                    "Workspace, Source Control and Execution. Saved files, Git, runs and build evidence."
+                  ],
+                  [
+                    "Collaboration",
+                    "Work Tracking, Communications and Notifications. Tickets, discussions and delivery."
+                  ],
+                  [
+                    "Reporting",
+                    "Reporting. Evidence collection, personal progress, evaluations and reports."
+                  ]
+                ]
+              },
+              {
+                "type": "markdown",
+                "markdown": "The API gives clients versioned operations and typed results. A write can carry the version the user saw and an operation ID. The version protects an intervening edit. The operation ID means a client can retry after an uncertain response and get back the accepted result instead of creating a second message or ticket."
+              },
+              {
+                "type": "panel",
+                "title": "Where a request crosses a boundary",
+                "tone": "surface",
+                "blocks": [
+                  {
+                    "type": "diagram",
+                    "layout": "chain",
+                    "nodes": [
+                      {
+                        "title": "Browser",
+                        "markdown": "Blazor UI and public types",
+                        "tone": "dark"
+                      },
+                      {
+                        "title": "API host",
+                        "markdown": "Session checks and composition",
+                        "tone": "accent"
+                      },
+                      {
+                        "title": "Owning module",
+                        "markdown": "Rules and its PostgreSQL schema",
+                        "tone": "accent"
+                      }
+                    ],
+                    "captionMarkdown": "The host supplies implementations. A module calls a published contract when it needs another module’s work."
+                  }
+                ]
+              }
+            ],
+            "anchor": "arch"
+          },
+          {
+            "type": "panel",
+            "title": "One developer account is enough to start",
+            "tone": "plain",
+            "blocks": [
+              {
+                "type": "markdown",
+                "markdown": "You can sign in and use a developer entitlement with no organization attached. The project used to create a personal organization by default. Separating the two means a solo developer can start straight away and an existing organization can keep its members and history. A named organization still has invitations, and its active Owner has scenario authoring rights. Viewing someone’s attempt requires its own grant. Developer and organization pricing have different places in the product, with collection of payments deferred."
+              },
+              {
+                "type": "markdown",
+                "markdown": "The public Blazor host is the entry point for account setup, demo pricing, and support. WorkOS AuthKit supplies hosted sign-in and the server owns the callback and session. Browser calls take the host’s same-origin API path. Cookie-authenticated writes use an origin check and CSRF protection. LocalTest provides repeatable fixture identities in Development and Testing. The application has a known identity path when a request arrives."
+              },
+              {
+                "type": "markdown",
+                "markdown": "Accounts also owns profile text, language choices, avatars, and their visibility. The avatar adapter uses private S3-compatible storage, with SeaweedFS in the local stack. A pending upload stays private while an approved avatar can still serve the audience allowed by the profile. Shared theme controls keep the main views consistent. The Workshop is designed around a desktop editing session."
+              }
+            ],
+            "anchor": "entry"
+          },
+          {
+            "type": "panel",
+            "title": "The published starting point and the developer’s copy",
+            "tone": "plain",
+            "blocks": [
+              {
+                "type": "markdown",
+                "markdown": "A scenario release answers a question we’ll get later. Which app, initial requests, personas, timing rules, and execution profile did this person sign up for? A playthrough keeps its own reference to that release, plus private work and a Git namespace. The author can improve a draft or publish a newer release without changing the application under someone who enrolled yesterday. A developer can switch between attempts, explicitly leave one, and come back in a new attempt on an available version."
+              },
+              {
+                "type": "markdown",
+                "markdown": "Platform can publish a public demo. Organization-owned scenarios start with a private audience. An owner can write an opening, choose an approved runnable starter, set actors, workload and experience settings, and preview a draft. Those settings can describe how clear requests are, how demanding or frequent they get, how clients respond, or how much the running story matters. The developer sees the intent and feedback level at enrollment. Optional model suggestions work on the draft, and a person publishes a particular revision. Operators have separately authorized and attributed routes."
+              },
+              {
+                "type": "markdown",
+                "markdown": "WorkshopDesk starts with a working application for workshop equipment and requests. Threadline supplies freight and custody work. Switchyard gives the developer a depot, kitchen stops and crate behavior they can see in a running app. Briar Library Desk, Lunar Goose Affairs and CrewKind variant artifacts give the same machinery other starter material."
+              }
+            ],
+            "anchor": "scenarios"
+          },
+          {
+            "type": "panel",
+            "title": "Keep the saved work and make runs reproducible",
+            "tone": "plain",
+            "blocks": [
+              {
+                "type": "markdown",
+                "markdown": "Monaco sits beside the solution and file tree, with Source Control and the Application dock close by. Preview, Output and Debug can open in their own windows. The text a developer is typing lives ahead of a successful autosave. Workspace uses a short debounce, a single active writer lease, and versions on saves. A branch switch first deals with pending changes. A failed save leaves a draft recoverable, which matters when the browser loses its connection in the middle of a large edit."
+              },
+              {
+                "type": "markdown",
+                "markdown": "Run and Commit each flush the editor and capture an immutable snapshot for that action. The snapshot identifies the saved revision and supplies a manifest with content checks. The receiving module retains the input it needs. A worker can start after the developer has saved another edit and still use the correct code. Path and file operations obey the scenario’s profile."
+              },
+              {
+                "type": "markdown",
+                "markdown": "Debug can read OpenAPI from the active app and send supported operations to that exact authorized run. A Switchyard starter can expose a Workshop-only manual trigger. You can reproduce a behavior before editing and use the same request after starting another build. The C# breakpoint pilot is enabled for configured Development releases. The worker checks the source against the saved build’s symbols before attaching a pinned debugger. Paused requests, inspected locals, and Resume belong to the original run. The server and UI both respect the rollout switches."
+              },
+              {
+                "type": "image",
+                "src": "/Content/Images/Projects/DevBarracks/workspace.webp",
+                "alt": "The Switchyard Workshop with the edited crate-selection code on the left and the running Juniper Noodles stop card on the right.",
+                "width": 1600,
+                "height": 1100,
+                "captionMarkdown": "**The Juniper fix running in the Workshop.** The stop shows J014 for pickup and both clean deliveries. In Workshop Debug, Dave checks that J015 is still at Juniper and that confirming the same visit twice returns the same receipt."
+              }
+            ],
+            "anchor": "workshop"
+          },
+          {
+            "type": "panel",
+            "title": "Separate the code under review from the merge",
+            "tone": "plain",
+            "blocks": [
+              {
+                "type": "markdown",
+                "markdown": "Source Control uses a private bare Git repository per scenario. Participants see their own main and the feature or incoming branches they’re allowed to use. Application records keep stable branch identities across renames, enforce current access and expected heads, and retain branch and review facts after deletion. The branch cap controls how much active work accumulates. Git gives participants genuine history, diffs, and conflicts. The application can still decide which Git actions are meaningful to the exercise."
+              },
+              {
+                "type": "markdown",
+                "markdown": "Review follows a particular PR revision. A file comment keeps its position in that revision. Reject leaves the PR open for another submission. A later commit calls for a new decision. A merge conflict is fixed on the feature branch and reviewed again. Complete acts on an approved revision, rechecks authority and mergeability, and records the exact resulting main commit. Incoming scenario changes follow the same visible PR workflow, so each developer can decide whether to take one."
+              },
+              {
+                "type": "markdown",
+                "markdown": "The rule helps when someone comes back later. They can find which source a reviewer accepted and which commit the main build ran. Shared reports use those facts through Source Control’s contract."
+              },
+              {
+                "type": "image",
+                "src": "/Content/Images/Projects/DevBarracks/review.webp",
+                "alt": "The Switchyard pull request Collect only the requested Juniper return, with Len Park’s approval, the retained revision, and the Complete pull request and merge button.",
+                "width": 1600,
+                "height": 1100,
+                "captionMarkdown": "**Approval of the Juniper revision.** Len Park, the simulated reviewer, approves revision 1 at 2bfe38ff. Dave selects Complete to merge the change."
+              }
+            ],
+            "anchor": "git"
+          },
+          {
+            "type": "panel",
+            "title": "Two kinds of execution and two kinds of feedback",
+            "tone": "plain",
+            "blocks": [
+              {
+                "type": "markdown",
+                "markdown": "Pressing Run in the Workshop gives you a system to look at while you still have the edit in mind. The API checks the writer and snapshot, stores approved input, and admits work for the execution worker. Rootless Podman runs the offline .NET restore, build and start profile. The documented local budgets are one CPU, 1 GiB of memory, 128 processes, and 256 MiB of scratch. A fixed-size disposable disk caps writes from the compiler and app. The worker keeps bounded output and a record of the run."
+              },
+              {
+                "type": "markdown",
+                "markdown": "Preview uses a separate browser origin and exchanges a short-lived one-use entry for access bound to the signed-in session and run. The worker relays permitted requests without forwarding the portal’s cookies to the app. Stop, replacement, timeout, and lost authorization end the owned environment. Restart captures a new snapshot and waits for cleanup. After a worker interruption, queued work can still run and previously live work is marked interrupted."
+              },
+              {
+                "type": "markdown",
+                "markdown": "Complete produces a different kind of evidence. The worker receives the exact merge commit for an automated build and test run. A background grant ties that work to the original accepted operation and current eligibility. Build history keeps the runner, output and outcome, and a failed check sends a private alert. The developer can fix it in the next PR. Retrying the job keeps its original input and backend. The short feedback path during editing and the durable result after merge each answer a different question."
+              },
+              {
+                "type": "cards",
+                "columns": 2,
+                "cards": [
+                  {
+                    "title": "Workshop Run",
+                    "markdown": "Input is a snapshot of the saved edit.",
+                    "footerMarkdown": "**Result.** A private preview and output from the running app."
+                  },
+                  {
+                    "title": "Automated main build",
+                    "markdown": "Input is the exact commit recorded by Complete.",
+                    "footerMarkdown": "**Result.** A retained build and test result that can be opened later."
+                  }
+                ]
+              },
+              {
+                "type": "image",
+                "src": "/Content/Images/Projects/DevBarracks/build.webp",
+                "alt": "Automated main builds listing two passed Switchyard builds, with the Juniper merge commit selected and a passing execution attempt.",
+                "width": 1600,
+                "height": 1100,
+                "captionMarkdown": "**The Juniper build after Complete.** The build and tests pass on merge commit 57924e9cc89b. The result stays in build history alongside the earlier Quay Skewers build."
+              }
+            ],
+            "anchor": "run"
+          },
+          {
+            "type": "panel",
+            "title": "Compare how two versions behave with StuntDouble",
+            "tone": "plain",
+            "blocks": [
+              {
+                "type": "markdown",
+                "markdown": "Suppose the tests pass on two versions and a reviewer still needs to see how their behavior differs. StuntDouble is a separate .NET application that prepares a deployment bundle from a source directory, worktree, Git ref or pinned images. A run worker takes the versioned bundle and handles Kubernetes deployment, readiness, endpoints, logs and cleanup. A caller retains a submission key and can recover the run ID after a dropped response. Warm PostgreSQL and RabbitMQ can supply per-run databases and virtual hosts, so two previews can run side by side with independent state. The caller supplies the assertions."
+              },
+              {
+                "type": "markdown",
+                "markdown": "The standalone StuntDouble work started with a weather app, Distill, RabbitMQ, and PostgreSQL. Dev Barracks later used the pinned Linux CLI for a trusted trial. The trial selects a baseline and candidate from a committed scenario fixture, runs the same checks on both previews, and keeps the evidence after teardown. Execution owns the adapter. Scenarios owns the recipe and checks. Platform owns the environment. The standalone two-slot test verified and stopped 100 fixture previews in 17 minutes and 38 seconds. That number gives a baseline for those runs and teardown times. Dev Barracks assessment capacity will need measurements on its own workloads."
+              },
+              {
+                "type": "markdown",
+                "markdown": "The ordinary post-merge Kubernetes Job path is separately configured. Its scenario flag fixes the runner for each incoming main-build job. A retry of a previously accepted job keeps that choice. Passing and deliberately broken WorkshopDesk merges exercised the local K3s and gVisor setup. The intended non-local builder, restricted registry and runtime and network policy are still a deployment proof to finish. Interactive Workshop Run stays on Podman."
+              },
+              {
+                "type": "panel",
+                "title": "Run the same checks on both versions",
+                "tone": "accent",
+                "blocks": [
+                  {
+                    "type": "cards",
+                    "columns": 2,
+                    "cards": [
+                      {
+                        "title": "Baseline preview",
+                        "markdown": "The earlier committed version"
+                      },
+                      {
+                        "title": "Candidate preview",
+                        "markdown": "The proposed change"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "callout",
+                    "title": "Apply the same checks",
+                    "markdown": "Keep the evidence after both previews stop."
+                  }
+                ]
+              },
+              {
+                "type": "markdown",
+                "markdown": "[Read the StuntDouble case study](/projects/stuntdouble)"
+              }
+            ],
+            "anchor": "stunt"
+          },
+          {
+            "type": "panel",
+            "title": "Put the request next to the work it caused",
+            "tone": "plain",
+            "blocks": [
+              {
+                "type": "markdown",
+                "markdown": "A Client Desk message can prompt a question and then become a linked ticket. The ticket keeps its original request, constraints, comments, branches, and pull requests. The developer can start a branch from it and move the ticket from Open to In Progress to Done. They decide when the work is finished. A single piece of work can need two changes before it’s ready to close. The scenario supplies sprint windows, and the developer’s calendar places their own tickets within them."
+              },
+              {
+                "type": "markdown",
+                "markdown": "Messages has client channels, scoped conversations about the work, and direct messages for accepted contacts or current organization co-members. Each link leads back to an object whose owner controls access. The application identifies simulated senders, and a developer can report a model-generated message. A channel gives a conversation somewhere to happen while permission to comment or edit stays with the ticket or PR."
+              },
+              {
+                "type": "markdown",
+                "markdown": "Notifications persist the inbox item first. SignalR can then tell the browser there’s something to fetch. On reconnect the browser can pick up missed items and their read state. The Observer attention list follows current grants and can flag a review request, a newer revision, or an unread reply."
+              },
+              {
+                "type": "image",
+                "src": "/Content/Images/Projects/DevBarracks/client.webp",
+                "alt": "The Switchyard client channel showing Mira Ortez’s original Juniper Noodles request, the linked ticket, and her reply naming the crates and the retry behavior.",
+                "width": 1600,
+                "height": 1100,
+                "captionMarkdown": "**The client pins down the Juniper request.** Mira confirms that J014 came back, J015 stayed at the stall, and the clean bowls and utensils were delivered. If the crew taps Confirm again, the app should return the same receipt. The reply stays in the thread linked to the ticket."
+              }
+            ],
+            "anchor": "collab"
+          },
+          {
+            "type": "panel",
+            "title": "Finish the job even if the tab is closed",
+            "tone": "plain",
+            "blocks": [
+              {
+                "type": "markdown",
+                "markdown": "A client reply may be due while the developer is away. Playthroughs holds scheduled and triggered work in PostgreSQL. A worker leases jobs in limited batches and retains attempts, stable effect IDs and receipts. If posting succeeded and the acknowledgment disappeared, a retry can look up the existing effect. That keeps an opening and its notification from showing up twice. Eligibility is checked again when the work runs."
+              },
+              {
+                "type": "markdown",
+                "markdown": "Scripted actors give repeatable clarification and review responses. A configured server-side OpenAI Responses client can handle selected actor turns. Scenarios provides persona and context, while the receiving business operation checks the result, scope, and affected revision. The developer’s own PR remains theirs to Complete. The rehearsal controls let an operator release a cue, see which provider responded, and pause or stop the live attempt. The live lease is limited to that rehearsal."
+              },
+              {
+                "type": "markdown",
+                "markdown": "Threadline rehearses a clarification, review and explicit merge. Switchyard covers two client requests, a review that sends a developer back to the same PR, and the exact main-build result after it goes through. That is useful evidence about the mechanics of delivery. The scenario still runs along an authored rehearsal path."
+              }
+            ],
+            "anchor": "runtime"
+          },
+          {
+            "type": "panel",
+            "title": "Check what the work adds up to",
+            "tone": "plain",
+            "blocks": [
+              {
+                "type": "markdown",
+                "markdown": "An Epic can take several tickets and PRs. In the scheduled WorkshopDesk version, eligible playthroughs receive the authored opening. The developer can link the work and the assessment can look at the integrated main revision. Earlier changes can count if the exact current code already satisfies the requirement. The captured ticket links and contributing PRs let a reader check what was evaluated."
+              },
+              {
+                "type": "markdown",
+                "markdown": "Switchyard’s conversational Epics have an active Messages channel with several contacts. The developer gets the current Epic, asks questions, and links applicable tickets. Exact main builds can run approved checks for the active criteria. Playthroughs can answer a completion request with pending verification, what’s still unmet, or an accepted result that unlocks the next authored Epic. The main commit and ticket link set are checked separately, so a late link can use still-valid evidence without repeating the same passing build."
+              },
+              {
+                "type": "markdown",
+                "markdown": "WorkshopDesk also supplied an education prototype with independent solution routes and a recovery sample. CrewKind provides teaching releases and assessments. Both show why an evaluator needs the submitted result and the option to keep learning after a setback. Shared rubrics can support teaching today. Course administration and official grades sit with the institution in the V1 scope."
+              }
+            ],
+            "anchor": "epics"
+          },
+          {
+            "type": "panel",
+            "title": "Save enough to explain what happened",
+            "tone": "plain",
+            "blocks": [
+              {
+                "type": "markdown",
+                "markdown": "Reporting asks the modules for retained facts. It can see saved snapshot metadata, ticket and status history, a real review decision and the exact execution result. Versions, event IDs, and origin distinguish things that can look similar in the UI. A retry after a disconnect can catch up with retained producer events. Portal entry and an authorized build continuation can trigger collection. The report still checks access when a person opens it."
+              },
+              {
+                "type": "markdown",
+                "markdown": "Personal Progress counts the developer’s own commits, tickets they marked Done, and PRs they completed over a rolling 30 days. It links back to recent actions rather than asking people to reconstruct their own history. Scenario-backed badges and achievements use supported events where enabled. Client happiness is feedback tied to rated deliveries. These belong to the developer’s attempt."
+              },
+              {
+                "type": "markdown",
+                "markdown": "Some operational numbers come straight from owned rows. An admitted run counts on the UTC day when the runner granted capacity. A queued request and a legacy row with no admission timestamp show up differently. Durable counts can be checked even when an optional metrics sink was unavailable at the time."
+              }
+            ],
+            "anchor": "evidence"
+          },
+          {
+            "type": "panel",
+            "title": "Give the reviewer the work they need",
+            "tone": "plain",
+            "blocks": [
+              {
+                "type": "markdown",
+                "markdown": "Observer mode lives in the Developer shell. An eligible signed-in user gets a picker for the work shared with them and a list of what needs attention. An organization role and a grant over a particular playthrough are separate checks. The attempt owner grants access and can revoke it. Opening a notifications link selects the exact attempt, and the detail view checks the grant again."
+              },
+              {
+                "type": "markdown",
+                "markdown": "A reviewer can read tickets, discussions, revisions and committed files, and comment on the work they can see. In the read-only Workshop they can run a committed branch in a sandbox of their own. That gives them a way to see the behavior while the developer’s active run and editing session carry on. Approval and Complete are contributor actions."
+              },
+              {
+                "type": "markdown",
+                "markdown": "A private rubric can produce a scorecard tied to the exact revision, criteria, ratings, author and time. Sharing puts a link on the developer’s ordinary PR page. Editing the rubric or adding a newer PR revision preserves the original assessment. Optional automatic evaluation starts off and can be opted into for a specific grant and rubric version. It has its own attribution and sharing. Merge approval stays in Source Control."
+              },
+              {
+                "type": "image",
+                "src": "/Content/Images/Projects/DevBarracks/observer.webp",
+                "alt": "The Observer’s dark-theme WorkshopDesk scorecard with a retained pull request revision, commit hashes, a four-out-of-five rating, and a sharing checkbox.",
+                "width": 1600,
+                "height": 1100,
+                "captionMarkdown": "**An observer’s scorecard.** In a separate WorkshopDesk walkthrough, the scorecard retains the PR revision, commits, rubric version, and evaluator. The observer can choose to share that assessment with the developer."
+              }
+            ],
+            "anchor": "observer"
+          },
+          {
+            "type": "panel",
+            "title": "Find out where the wait is with Distill",
+            "tone": "plain",
+            "blocks": [
+              {
+                "type": "markdown",
+                "markdown": "If a main-build result takes longer to arrive, the useful question is where the time went. Queue time can rise while the build command stays the same. A runner can time out while its successful jobs still look fast. Distill gives the operator a place to see those separately and compare Podman and Kubernetes with the size of each sample in view."
+              },
+              {
+                "type": "markdown",
+                "markdown": "Distill is a Rust event service. The emitter submits to a named channel. Channel policy governs raw retention or aggregation, the broker confirms admission, and consumers persist deduplicated contributions before acknowledging messages. Window results can carry a revision so a later update is identifiable at the sink. Dev Barracks can add it through the pinned Aspire package, plus its own RabbitMQ and PostgreSQL. The API reconciles channels and receives the authenticated worker relay. Flags control availability for each measurement and scenario."
+              },
+              {
+                "type": "markdown",
+                "markdown": "Performance windows start at the first event and span 60 seconds. Scenario and event IDs accompany numeric workspace, dashboard and execution measurements. Source code, command output and prompts stay in their respective product or provider paths. AI usage carries measured tokens by activity, with separate live and emulated estimates and an optional cost where pricing is known. Vision Center reads the retained metrics with a read-only role. Event delivery is bounded and best effort, and the app can serve work when the metrics stack is unavailable."
+              },
+              {
+                "type": "panel",
+                "title": "Where timing data goes",
+                "tone": "surface",
+                "blocks": [
+                  {
+                    "type": "diagram",
+                    "layout": "chain",
+                    "nodes": [
+                      {
+                        "title": "API and worker",
+                        "markdown": "Measure queue, run, and failure events.",
+                        "tone": "dark"
+                      },
+                      {
+                        "title": "Distill",
+                        "markdown": "Route events by channel and group timings by runner.",
+                        "tone": "accent"
+                      },
+                      {
+                        "title": "Vision Center",
+                        "markdown": "Read retained metrics to see where the time went.",
+                        "tone": "accent"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "anchor": "distill"
+          },
+          {
+            "type": "panel",
+            "title": "Keep an operator’s tools out of the developer session",
+            "tone": "plain",
+            "blocks": [
+              {
+                "type": "markdown",
+                "markdown": "Vision Center has its own sign-in and can open a particular organization, scenario, or playthrough. Operators can see upcoming work and retry times, send a client request, issue a correction in the same thread, or make an eligible review pass run sooner. The actor can appear as the scenario persona while the operator’s action stays visible in audit. Requests enter the ordinary runtime and have the same evidence and recovery behavior."
+              },
+              {
+                "type": "markdown",
+                "markdown": "The workbench also organizes scenario drafts and publication, avatar and code moderation, and the evaluation and AI usage reports. Flagsmith holds scenario overrides and the app applies its rules on the server. Valkey supports shared refresh and cached state. When a scenario moves to another runner, the next accepted job sees the new configuration and accepted jobs retain theirs. Every action still needs the authority enforced by its owner."
+              },
+              {
+                "type": "markdown",
+                "markdown": "The inspected revision pins .NET SDK 11.0.100 and Aspire AppHost SDK 13.6.5. Aspire starts PostgreSQL, Valkey, smtp4dev, the private object store, Flagsmith, migrations, API, execution worker and browser hosts. Optional components join through configuration. Named volumes and the application’s storage root preserve the accounts, Git history and source across restarts. Disposable fixtures give tests independent data and local mail goes to smtp4dev."
+              },
+              {
+                "type": "image",
+                "src": "/Content/Images/Projects/DevBarracks/operator.webp",
+                "alt": "The Vision Center Live Switchyard run sheet with finished playback, emulator-only routing, and links from the Quay Skewers case to its conversation, ticket, pull request, and build.",
+                "width": 1600,
+                "height": 1100,
+                "captionMarkdown": "**Switchyard from the operator’s seat.** The run sheet keeps the two Switchyard jobs together. From the Quay Skewers entry, the operator can open the original conversation, linked ticket, review, or main build."
+              }
+            ],
+            "anchor": "ops"
+          },
+          {
+            "type": "panel",
+            "title": "Make it clear who needs to be in the room",
+            "tone": "plain",
+            "blocks": [
+              {
+                "type": "markdown",
+                "markdown": "Every issue names one owning team and module, with collaborators and the contract they’ll use recorded separately. Platform supplies the host, local stack, and test mechanisms. The team changing a policy owns its behavior and data. For an Epic, the teams need to coordinate what a completion request means once. After that, Reporting or the host can use the result its owner publishes. Module owners can run the shared stack and fixtures without setting up each dependency themselves. If a small change still calls for a meeting with all six groups, we should look at that boundary."
+              },
+              {
+                "type": "markdown",
+                "markdown": "The initial planning gate recorded 27 decisions and broke 48 tasks into 18 dependency waves. Running the actual starter inside the restricted environment came early because everything in the Workshop depends on being able to do that reliably. Prototype-v1 established the integrated day. Prototype-v2 added work such as Epics and Observer. Review uses fixed revisions, one assembled checkpoint, and focused fix review when someone finds a concrete problem."
+              },
+              {
+                "type": "markdown",
+                "markdown": "The fast tier covers dependency rules and tests that can run without fixtures. Smoke uses disposable PostgreSQL and real migrations for account entry. Full also exercises integration and publishes and audits the browser output. Git, rootless execution and signed Chromium runs give evidence about the assembled workflow. A controlled signing fixture, a scripted model response and a local runner each prove their own path. Live provider and deployment checks need their own evidence. The point of the tiers is to get common failures back to the person changing the code quickly and still give the integrated release a real run."
+              }
+            ],
+            "anchor": "process"
+          }
+        ]
+      },
+      {
+        "id": "next",
+        "title": "What we’d try next",
+        "introMarkdown": "",
+        "blocks": [
+          {
+            "type": "panel",
+            "title": "Make it easy to give feedback and follow up",
+            "tone": "plain",
+            "blocks": [
+              {
+                "type": "markdown",
+                "markdown": "In Observer mode, someone with a grant can already open a shared attempt, run a committed branch, and leave an assessment. Try the same workflow with a manager responsible for several developers. From the attention queue, the manager should be able to get to the question or revision that needs a response, see what changed since their last visit, and leave feedback the developer can find. The developer should be able to tell who can open the work and take that access back from the same place. Check revocation on old links, active previews, and notification destinations."
+              },
+              {
+                "type": "markdown",
+                "markdown": "Run that pilot with one engineering team and an observer who will actually do a second review. Start with one scenario. Look for places where an observer can point to a decision and the developer can use the feedback on another attempt. Track time to a useful response, whether the developer returns for another turn, and whether the observer comes back without a reminder. Use those outcomes to decide whether to try the same arrangement with a second team."
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "title": "Let the scenario change between visits",
+            "tone": "plain",
+            "blocks": [
+              {
+                "type": "markdown",
+                "markdown": "Switchyard can already send a scripted or live client message and verify what was delivered. For a Live Scenario, let the conditions that produce the next request change outside the developer’s control. A depot could change its pickup rules after a merged fix, and a later dispatch could expose an assumption the fix made. The scenario can carry that dispatch result forward and give the client something specific to ask about."
+              },
+              {
+                "type": "markdown",
+                "markdown": "The first version can start with the proposed official dashboard turn. Run it on the current eligible commit of the developer’s main branch. Save the starting state, selected inputs, result, and events. Two Play requests on unchanged main should follow the same pending job or completed result. The Workshop can replay the saved input against the developer’s working build while the official outcome stays put. After a merge, authored rules can pick the next case from the new revision and the previous result. Once that works, try a scheduled event and see whether the record still explains why the world changed. Try model assistance where the scenario can say what the model may use, what decision it may make, and how much a turn may cost."
+              },
+              {
+                "type": "panel",
+                "title": "A proposed Live Scenario turn",
+                "tone": "surface",
+                "blocks": [
+                  {
+                    "type": "diagram",
+                    "layout": "chain",
+                    "nodes": [
+                      {
+                        "title": "Play on main",
+                        "markdown": "Save the case and its result against the current commit.",
+                        "tone": "dark"
+                      },
+                      {
+                        "title": "Replay in the Workshop",
+                        "markdown": "Try the saved case on your working code.",
+                        "tone": "accent"
+                      },
+                      {
+                        "title": "Merge a fix",
+                        "markdown": "Make the next official turn eligible.",
+                        "tone": "accent"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "scenario-turn"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "panel",
+            "title": "Know what it takes to run the pilot",
+            "tone": "plain",
+            "blocks": [
+              {
+                "type": "markdown",
+                "markdown": "Prove the whole sequence through a second turn with someone outside the project. Give the operator a way to see why a run is waiting and to retry from saved inputs after an interruption. Verify login, account recovery, and the actual evaluation deployment with its package feed, builder, registry, sandbox runtime, and network policy. Decide who handles a broken run and how they recover the data. Find out whether the team would pay to run the training again and what it would expect to get from another round."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "Playwright screenshots from a disposable Dev Barracks AppHost with fictional LocalTest accounts. Switchyard used the local emulator, and the WorkshopDesk scorecard came from a scripted Observer walkthrough.",
+      "[Back to top](#dev-barracks-case-study)"
+    ]
+  }
+}

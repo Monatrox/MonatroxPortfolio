@@ -2,7 +2,8 @@ using MonatroxPortfolio.Shared.Contracts;
 
 namespace MonatroxPortfolio.Projects.Public;
 
-public sealed record ProjectDto(string Id, string Name, string Description, string ThumbnailSrc, string? Link, int SortOrder);
+public sealed record ProjectDto(string Id, string Name, string Description, string ThumbnailSrc, string? Link, int SortOrder,
+    int? Complexity = null);
 
 public interface IProjectQueries
 {

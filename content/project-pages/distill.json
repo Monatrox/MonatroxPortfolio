@@ -5,6 +5,7 @@
   "thumbnailSrc": "Content/Images/MX Abstract Logo Cleaned_Letters_DarkTheme.png",
   "link": "/projects/distill",
   "sortOrder": 1,
+  "complexity": 3,
   "page": {
     "schemaVersion": 1,
     "hero": {

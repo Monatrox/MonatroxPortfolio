@@ -24,7 +24,7 @@
             </div>
             break;
         case PanelBlockDto panel:
-            <div class="case-panel" data-tone="@panel.Tone">
+            <div class="case-panel" data-tone="@panel.Tone" id="@panel.Anchor">
                 @if (panel.Title is not null) { <h3>@panel.Title</h3> }
                 <ProjectBlocks Blocks="panel.Blocks" />
             </div>
@@ -78,6 +78,20 @@
             break;
         case CalculatorBlockDto calculator:
             <ProjectCalculator Block="calculator" />
+            break;
+        case ImageBlockDto image:
+            <figure class="case-image">
+                <a href="@image.Src" target="_blank" rel="noopener" aria-label="@($"Open full-size image in a new tab. {image.Alt}")">
+                    <img src="@image.Src" alt="@image.Alt" width="@image.Width" height="@image.Height" loading="lazy" decoding="async" />
+                </a>
+                @if (image.CaptionMarkdown is not null) { <figcaption><ProjectMarkdown Text="@image.CaptionMarkdown" /></figcaption> }
+            </figure>
+            break;
+        case NetworkBlockDto network:
+            <ProjectNetwork Block="network" />
+            break;
+        case ScenarioTurnBlockDto:
+            <ProjectScenarioTurn />
             break;
     }
 }

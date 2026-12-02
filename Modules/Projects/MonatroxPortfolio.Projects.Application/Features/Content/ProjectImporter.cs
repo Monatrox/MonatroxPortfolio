@@ -23,7 +23,7 @@ public sealed class ProjectImporter(IProjectStore store) : IContentImporter
             foreach (var item in data)
             {
                 ArgumentNullException.ThrowIfNull(item);
-                projects.Add(new(item.Id, item.Name, item.Description, item.ThumbnailSrc, item.Link, item.SortOrder));
+                projects.Add(new(item.Id, item.Name, item.Description, item.ThumbnailSrc, item.Link, item.SortOrder, item.Complexity));
                 if (item.Page is not null)
                 {
                     ProjectDocumentValidation.Validate(item.Page);
