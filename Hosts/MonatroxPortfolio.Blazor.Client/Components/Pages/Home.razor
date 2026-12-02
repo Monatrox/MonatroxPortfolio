@@ -124,10 +124,12 @@ else
             <div class="project-grid" data-testid="project-grid">
                 @foreach (var (project, index) in Projects.Select((item, index) => (item, index)))
                 {
+                    var complexityCaptionId = $"project-complexity-{project.Id}";
                     <MudButton Class="project-card" Href="@project.Link" Disabled="@(string.IsNullOrWhiteSpace(project.Link))"
+                               aria-describedby="@(project.Complexity.HasValue ? complexityCaptionId : null)"
                                aria-label="@(IsCaseStudy(project) ? $"Read {project.Name} case study" : $"Open {project.Name} details")" aria-haspopup="dialog">
                         <span class="project-card-top"><span class="project-reference">@project.Id</span><span class="project-number" aria-hidden="true">@((index + 1).ToString("00"))</span></span>
-                        <span class="project-preview" aria-hidden="true"><span class="preview-node"></span><span class="preview-wire"></span><span class="preview-node preview-node-end"></span></span>
+                        <ProjectPreview Complexity="@project.Complexity" CaptionId="@complexityCaptionId" />
                         <span class="project-title">@project.Name</span>
                         <span class="project-description">@project.Description</span>
                         <span class="project-card-footer">@(IsCaseStudy(project) ? "Read case study" : "View project") <MudIcon Icon="@Icons.Material.Filled.ArrowForward" Size="Size.Small" /></span>

@@ -52,7 +52,8 @@ public sealed class ApiTests
         Assert.Equal(81, profile.Skills.Length);
         var projects = await client.GetFromJsonAsync<ProjectDto[]>("/api/projects");
         Assert.NotNull(projects);
-        Assert.Equal(new[] { "ccf", "distill", "portfolio" }, projects.Select(x => x.Id));
+        Assert.Equal(new[] { "ccf", "distill", "portfolio", "dev-barracks", "stuntdouble" }, projects.Select(x => x.Id));
+        Assert.Equal(new int?[] { 2, 3, 1, 5, 3 }, projects.Select(x => x.Complexity));
         Assert.Equal(projects[0], await client.GetFromJsonAsync<ProjectDto>($"/api/projects/{projects[0].Id}"));
         var missing = await client.GetAsync("/api/projects/missing");
         Assert.Equal(HttpStatusCode.NotFound, missing.StatusCode);
@@ -66,7 +67,7 @@ public sealed class ApiTests
         command.CommandText = "SELECT COUNT(*) FROM Profile_Skills";
         Assert.Equal(81L, await command.ExecuteScalarAsync());
         command.CommandText = "SELECT COUNT(*) FROM Projects_Projects";
-        Assert.Equal(3L, await command.ExecuteScalarAsync());
+        Assert.Equal(5L, await command.ExecuteScalarAsync());
     }
 
     [Fact]

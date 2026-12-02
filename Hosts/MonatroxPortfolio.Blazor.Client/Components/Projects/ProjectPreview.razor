@@ -1,0 +1,31 @@
+<span class="project-preview">
+    <span class="preview-map" aria-hidden="true">
+        <span class="preview-wire"></span>
+        @for (var stage = 2; stage <= Complexity.GetValueOrDefault(); stage++)
+        {
+            <span class="preview-branch" data-stage="@stage" data-latest="@(stage == Complexity ? "" : null)">
+                <span class="preview-module"></span>
+            </span>
+        }
+        @if (Complexity >= 3)
+        {
+            <span class="preview-junction"></span>
+        }
+        <span class="preview-node preview-node-start"></span>
+        <span class="preview-node preview-node-end"></span>
+    </span>
+    @if (Complexity is >= 1 and <= 5)
+    {
+        <span class="preview-readout" id="@CaptionId">
+            <span>Build complexity</span>
+            <strong>@Complexity / 5 · @LevelNames[Complexity.Value - 1]</strong>
+        </span>
+    }
+</span>
+
+@code {
+    [Parameter] public int? Complexity { get; set; }
+    [Parameter, EditorRequired] public string CaptionId { get; set; } = "";
+
+    private static readonly string[] LevelNames = ["Focused", "Layered", "Interconnected", "High", "Extensive"];
+}

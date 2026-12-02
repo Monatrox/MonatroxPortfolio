@@ -180,6 +180,13 @@
                       "tone": {
                         "type": "string",
                         "default": "surface"
+                      },
+                      "anchor": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "default": null
                       }
                     },
                     "required": [
@@ -478,6 +485,113 @@
                       "assumptionsMarkdown"
                     ],
                     "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "type": {
+                        "const": "image"
+                      },
+                      "src": {
+                        "type": "string"
+                      },
+                      "alt": {
+                        "type": "string"
+                      },
+                      "width": {
+                        "type": [
+                          "string",
+                          "integer"
+                        ],
+                        "pattern": "^-?(?:0|[1-9]\\d*)$"
+                      },
+                      "height": {
+                        "type": [
+                          "string",
+                          "integer"
+                        ],
+                        "pattern": "^-?(?:0|[1-9]\\d*)$"
+                      },
+                      "captionMarkdown": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "default": null
+                      }
+                    },
+                    "required": [
+                      "src",
+                      "alt",
+                      "width",
+                      "height"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "type": {
+                        "const": "network"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "sharedTitle": {
+                        "type": "string"
+                      },
+                      "sharedDetail": {
+                        "type": "string"
+                      },
+                      "participants": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "role": {
+                              "type": "string"
+                            },
+                            "reads": {
+                              "type": "string"
+                            },
+                            "returns": {
+                              "type": "string"
+                            },
+                            "outcome": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "role",
+                            "reads",
+                            "returns",
+                            "outcome"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "soloOutcome": {
+                        "type": "string"
+                      },
+                      "caption": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "title",
+                      "sharedTitle",
+                      "sharedDetail",
+                      "participants",
+                      "soloOutcome",
+                      "caption"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "properties": {
+                      "type": {
+                        "const": "scenario-turn"
+                      }
+                    },
+                    "additionalProperties": false
                   }
                 ]
               }
@@ -574,6 +688,15 @@
         "notes"
       ],
       "additionalProperties": false,
+      "default": null
+    },
+    "complexity": {
+      "type": [
+        "string",
+        "integer",
+        "null"
+      ],
+      "pattern": "^-?(?:0|[1-9]\\d*)$",
       "default": null
     }
   },
