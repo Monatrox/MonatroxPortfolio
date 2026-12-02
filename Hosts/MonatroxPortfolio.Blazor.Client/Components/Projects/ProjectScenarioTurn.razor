@@ -1,0 +1,61 @@
+@if (RendererInfo.IsInteractive)
+{
+    <div class="case-turn">
+        <dl>
+            <div><dt>Main revision</dt><dd>@_main</dd></div>
+            <div><dt>Saved turn</dt><dd>@(_saved is null ? "Pending first play" : $"Turn {_saved} retained")</dd></div>
+            <div><dt>Workshop replay</dt><dd>@ReplayLabel</dd></div>
+        </dl>
+        <div class="case-turn-actions" role="group" aria-label="Illustrative turn controls">
+            <button type="button" @onclick="Play">Play on main</button>
+            <button type="button" @onclick="Replay" disabled="@(!CanReplay)">Replay in Workshop</button>
+            <button type="button" @onclick="Merge" disabled="@(!CanReplay || _main != "A")">Merge a fix</button>
+            <button type="button" @onclick="Reset">Reset example</button>
+        </div>
+        <p role="status">@_message</p>
+    </div>
+}
+
+@code {
+    private const string FirstPrompt = "Play the first turn to see what gets saved.";
+    private string _main = "A";
+    private string? _saved;
+    private bool _replayed;
+    private string _message = FirstPrompt;
+
+    private bool CanReplay => _saved == _main;
+    private string ReplayLabel => _replayed ? $"Replayed case {_main}" :
+        CanReplay ? $"Case {_main} available" : "Ready after an official turn";
+
+    private void Play()
+    {
+        if (CanReplay)
+        {
+            _message = $"Main is still on {_main}. The dashboard opens the same saved result.";
+            return;
+        }
+        _saved = _main;
+        _message = $"The dashboard saves turn {_main} with its inputs and outcome on main {_main}.";
+    }
+
+    private void Replay()
+    {
+        _replayed = true;
+        _message = $"The Workshop runs case {_main} on your working code. The official turn stays in place.";
+    }
+
+    private void Merge()
+    {
+        _main = "B";
+        _replayed = false;
+        _message = "Main is now B. The last result is still available and the dashboard can play a new turn.";
+    }
+
+    private void Reset()
+    {
+        _main = "A";
+        _saved = null;
+        _replayed = false;
+        _message = FirstPrompt;
+    }
+}

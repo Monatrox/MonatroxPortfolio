@@ -5,6 +5,7 @@
   "thumbnailSrc": "Content/Images/MX Abstract Logo Cleaned_Letters_DarkTheme.png",
   "link": "/projects/ccf",
   "sortOrder": 0,
+  "complexity": 2,
   "page": {
     "schemaVersion": 1,
     "hero": {

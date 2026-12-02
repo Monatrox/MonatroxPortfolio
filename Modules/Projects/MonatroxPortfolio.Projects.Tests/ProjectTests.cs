@@ -29,7 +29,8 @@ public sealed class ProjectTests
         Assert.True((await importer.ImportAsync(Json)).IsSuccess);
         var projects = await queries.ListAsync();
         Assert.Equal(5, projects.Count);
-        var changed = projects[0] with { Name = "Updated project", SortOrder = 99 };
+        Assert.All(projects, project => Assert.Null(project.Complexity));
+        var changed = projects[0] with { Name = "Updated project", SortOrder = 99, Complexity = 5 };
         Assert.True((await importer.ImportAsync(JsonSerializer.Serialize(new[] { changed }, ContentJson.Options))).IsSuccess);
         Assert.Equal(5, (await queries.ListAsync()).Count);
         Assert.Equal(changed, (await queries.GetAsync(changed.Id)).Value);
@@ -47,6 +48,17 @@ public sealed class ProjectTests
         var importer = services.GetRequiredService<IContentImporter>();
         Assert.False(importer.Validate(json).IsSuccess);
         Assert.False((await importer.ImportAsync(json)).IsSuccess);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(6)]
+    public void Import_rejects_complexity_outside_the_scale(int complexity)
+    {
+        using var services = new ServiceCollection().AddProjects("Data Source=:memory:").BuildServiceProvider();
+        var project = new ProjectDto("test", "Test", "A project", "image.png", null, 0, complexity);
+        Assert.False(services.GetRequiredService<IContentImporter>()
+            .Validate(JsonSerializer.Serialize(new[] { project }, ContentJson.Options)).IsSuccess);
     }
 
     [Fact]

@@ -28,7 +28,7 @@
 }
 else if (Page is { } model)
 {
-    <article class="case-study">
+    <article class="case-study" data-project="@model.ProjectId" id="@($"{model.ProjectId}-case-study")">
         <header class="case-hero">
             <div>
                 <p class="case-eyebrow">@model.Document.Hero.Eyebrow</p>
@@ -51,9 +51,12 @@ else if (Page is { } model)
                 <div class="case-section-body"><ProjectBlocks Blocks="part.Blocks" /></div>
             </section>
         }
-        <aside class="case-notes" aria-label="Sources and qualifications">
-            @foreach (var note in model.Document.Notes) { <ProjectMarkdown Text="@note" /> }
-        </aside>
+        @if (model.Document.Notes.Length > 0)
+        {
+            <aside class="case-notes" aria-label="Project notes">
+                @foreach (var note in model.Document.Notes) { <ProjectMarkdown Text="@note" /> }
+            </aside>
+        }
     </article>
 }
 else

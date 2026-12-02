@@ -8,7 +8,8 @@ namespace MonatroxPortfolio.Projects.Application.Features.Read;
 
 public sealed class ProjectQueries(IProjectStore store) : IProjectQueries
 {
-    private static ProjectDto ToDto(PortfolioProject project) => new(project.Id, project.Name, project.Description, project.ThumbnailSrc, project.Link, project.SortOrder);
+    private static ProjectDto ToDto(PortfolioProject project) =>
+        new(project.Id, project.Name, project.Description, project.ThumbnailSrc, project.Link, project.SortOrder, project.Complexity);
 
     public async Task<IReadOnlyList<ProjectDto>> ListAsync(CancellationToken cancellationToken = default) =>
         (await store.ListAsync(cancellationToken)).Select(ToDto).ToArray();

@@ -5,6 +5,7 @@
   "thumbnailSrc": "Content/Images/MX Abstract Logo Cleaned_Letters_DarkTheme.png",
   "link": "/projects/portfolio",
   "sortOrder": 2,
+  "complexity": 1,
   "page": {
     "schemaVersion": 1,
     "hero": {
